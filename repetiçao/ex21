@@ -1,0 +1,22 @@
+import java.util.Scanner;
+
+public class Exercicio21 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Digite a idade da pessoa: ");
+        int idade = sc.nextInt();
+
+        if (idade >= 5 && idade <= 25) {
+            System.out.println("Categoria: Jovem");
+        } else if (idade > 25 && idade <= 60) {
+            System.out.println("Categoria: Adulto");
+        } else if (idade > 60) {
+            System.out.println("Categoria: Idoso");
+        } else {
+            System.out.println("Idade fora da faixa considerada.");
+        }
+
+        sc.close();
+    }
+}

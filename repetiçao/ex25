@@ -1,0 +1,18 @@
+import java.util.Scanner;
+
+public class Exercicio25 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Digite o número total de produtos (ex: 1000): ");
+        int totalProdutos = sc.nextInt();
+
+        System.out.print("Digite o número de caixas: ");
+        int caixas = sc.nextInt();
+
+        int produtosPorCaixa = totalProdutos / caixas;
+        System.out.println("Cada caixa conterá " + produtosPorCaixa + " produtos.");
+
+        sc.close();
+    }
+}

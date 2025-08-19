@@ -1,0 +1,54 @@
+import java.util.Scanner;
+
+public class Exercicio32 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int[] codigo = new int[5];
+        int[] veiculos = new int[5];
+        int[] acidentes = new int[5];
+
+        for (int i = 0; i < 5; i++) {
+            System.out.println("Cidade " + (i+1));
+            System.out.print("Código da cidade: ");
+            codigo[i] = sc.nextInt();
+            System.out.print("Número de veículos de passeio (em 1999): ");
+            veiculos[i] = sc.nextInt();
+            System.out.print("Número de acidentes de trânsito com vítimas (em 1999): ");
+            acidentes[i] = sc.nextInt();
+        }
+
+        // Encontrar maior e menor índice de acidentes
+        int maior = acidentes[0], menor = acidentes[0];
+        int codMaior = codigo[0], codMenor = codigo[0];
+        int somaVeiculos = 0, somaAcidentesPequenas = 0, contPequenas = 0;
+
+        for (int i = 0; i < 5; i++) {
+            if (acidentes[i] > maior) {
+                maior = acidentes[i];
+                codMaior = codigo[i];
+            }
+            if (acidentes[i] < menor) {
+                menor = acidentes[i];
+                codMenor = codigo[i];
+            }
+            somaVeiculos += veiculos[i];
+
+            if (veiculos[i] < 2000) {
+                somaAcidentesPequenas += acidentes[i];
+                contPequenas++;
+            }
+        }
+
+        System.out.println("Maior índice de acidentes: Cidade " + codMaior + " com " + maior + " acidentes.");
+        System.out.println("Menor índice de acidentes: Cidade " + codMenor + " com " + menor + " acidentes.");
+        System.out.println("Média de veículos nas 5 cidades: " + (somaVeiculos / 5));
+        if (contPequenas > 0) {
+            System.out.println("Média de acidentes em cidades com menos de 2000 veículos: " + (somaAcidentesPequenas / contPequenas));
+        } else {
+            System.out.println("Nenhuma cidade com menos de 2000 veículos.");
+        }
+
+        sc.close();
+    }
+}

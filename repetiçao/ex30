@@ -1,0 +1,47 @@
+import java.util.Scanner;
+
+public class Exercicio30 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int maisAltoCod = 0, maisBaixoCod = 0, maisGordoCod = 0, maisMagroCod = 0;
+        double maisAlto = 0, maisBaixo = Double.MAX_VALUE, maisGordo = 0, maisMagro = Double.MAX_VALUE;
+        double somaAltura = 0, somaPeso = 0;
+        int qtd = 0;
+
+        while (true) {
+            System.out.print("Digite o código do cliente (0 para encerrar): ");
+            int cod = sc.nextInt();
+            if (cod == 0) break;
+
+            System.out.print("Altura (em cm): ");
+            double altura = sc.nextDouble();
+
+            System.out.print("Peso (em kg): ");
+            double peso = sc.nextDouble();
+
+            // Verificações
+            if (altura > maisAlto) { maisAlto = altura; maisAltoCod = cod; }
+            if (altura < maisBaixo) { maisBaixo = altura; maisBaixoCod = cod; }
+            if (peso > maisGordo) { maisGordo = peso; maisGordoCod = cod; }
+            if (peso < maisMagro) { maisMagro = peso; maisMagroCod = cod; }
+
+            somaAltura += altura;
+            somaPeso += peso;
+            qtd++;
+        }
+
+        if (qtd > 0) {
+            System.out.println("Cliente mais alto: " + maisAltoCod + " (" + maisAlto + " cm)");
+            System.out.println("Cliente mais baixo: " + maisBaixoCod + " (" + maisBaixo + " cm)");
+            System.out.println("Cliente mais gordo: " + maisGordoCod + " (" + maisGordo + " kg)");
+            System.out.println("Cliente mais magro: " + maisMagroCod + " (" + maisMagro + " kg)");
+            System.out.println("Média de altura: " + (somaAltura / qtd));
+            System.out.println("Média de peso: " + (somaPeso / qtd));
+        } else {
+            System.out.println("Nenhum cliente cadastrado.");
+        }
+
+        sc.close();
+    }
+}

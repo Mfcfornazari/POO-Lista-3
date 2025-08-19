@@ -1,0 +1,25 @@
+import java.util.Scanner;
+
+public class Exercicio18 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Digite o primeiro número: ");
+        int a = sc.nextInt();
+
+        System.out.print("Digite o segundo número: ");
+        int b = sc.nextInt();
+
+        int menor = Math.min(a, b);
+        int mdc = 1;
+
+        for (int i = 1; i <= menor; i++) {
+            if (a % i == 0 && b % i == 0) {
+                mdc = i;
+            }
+        }
+
+        System.out.println("O MDC de " + a + " e " + b + " é " + mdc);
+        sc.close();
+    }
+}

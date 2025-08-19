@@ -1,0 +1,36 @@
+import java.util.Scanner;
+
+public class Exercicio28 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        double menor = Double.MAX_VALUE;
+        double maior = Double.MIN_VALUE;
+        double soma = 0;
+        int qtd = 0;
+
+        System.out.println("Digite as temperaturas (0 para encerrar):");
+
+        while (true) {
+            double temp = sc.nextDouble();
+            if (temp == 0) break;
+
+            if (temp < menor) menor = temp;
+            if (temp > maior) maior = temp;
+
+            soma += temp;
+            qtd++;
+        }
+
+        if (qtd > 0) {
+            double media = soma / qtd;
+            System.out.println("Menor temperatura: " + menor);
+            System.out.println("Maior temperatura: " + maior);
+            System.out.println("Média das temperaturas: " + media);
+        } else {
+            System.out.println("Nenhuma temperatura informada.");
+        }
+
+        sc.close();
+    }
+}

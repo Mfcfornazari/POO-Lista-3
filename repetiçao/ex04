@@ -1,0 +1,29 @@
+import java.util.Scanner;
+
+public class Exercicio4 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Digite a população inicial do país A: ");
+        int populacaoA = sc.nextInt();
+
+        System.out.print("Digite a taxa de crescimento anual do país A (%): ");
+        double taxaA = sc.nextDouble();
+
+        System.out.print("Digite a população inicial do país B: ");
+        int populacaoB = sc.nextInt();
+
+        System.out.print("Digite a taxa de crescimento anual do país B (%): ");
+        double taxaB = sc.nextDouble();
+
+        int anos = 0;
+        while (populacaoA <= populacaoB) {
+            populacaoA += (populacaoA * taxaA / 100);
+            populacaoB += (populacaoB * taxaB / 100);
+            anos++;
+        }
+
+        System.out.println("Serão necessários " + anos + " anos para a população de A ultrapassar B.");
+        sc.close();
+    }
+}

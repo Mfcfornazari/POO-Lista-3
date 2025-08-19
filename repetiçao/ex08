@@ -1,0 +1,27 @@
+import java.util.Scanner;
+
+public class Exercicio8 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Digite o primeiro número do intervalo: ");
+        int inicio = sc.nextInt();
+
+        System.out.print("Digite o último número do intervalo: ");
+        int fim = sc.nextInt();
+
+        int soma = 0;
+
+        if (inicio < fim) {
+            for (int i = inicio + 1; i < fim; i++) {
+                soma += i;
+                System.out.print(i + " ");
+            }
+            System.out.println("\nSoma dos números no intervalo: " + soma);
+        } else {
+            System.out.println("Intervalo inválido!");
+        }
+
+        sc.close();
+    }
+}

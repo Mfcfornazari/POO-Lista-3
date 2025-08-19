@@ -1,0 +1,27 @@
+import java.util.Scanner;
+
+public class Exercicio23 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Quantas turmas? ");
+        int turmas = sc.nextInt();
+
+        int totalAlunos = 0;
+
+        for (int i = 1; i <= turmas; i++) {
+            int alunos;
+            do {
+                System.out.print("Digite o número de alunos da turma " + i + " (máx. 40): ");
+                alunos = sc.nextInt();
+            } while (alunos > 40);
+
+            totalAlunos += alunos;
+        }
+
+        double media = (double) totalAlunos / turmas;
+        System.out.println("Média de alunos por turma: " + media);
+
+        sc.close();
+    }
+}

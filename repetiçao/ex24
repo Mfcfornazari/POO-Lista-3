@@ -1,0 +1,21 @@
+import java.util.Scanner;
+
+public class Exercicio24 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Digite o valor do CD: ");
+        double valorCD = sc.nextDouble();
+
+        System.out.print("Quantos CDs foram comprados? ");
+        int qtd = sc.nextInt();
+
+        double total = qtd * valorCD;
+        double media = total / qtd;
+
+        System.out.println("Valor total investido: R$ " + total);
+        System.out.println("Valor médio por CD: R$ " + media);
+
+        sc.close();
+    }
+}

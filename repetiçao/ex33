@@ -1,0 +1,40 @@
+import java.util.Scanner;
+
+public class Exercicio33 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        double mediaSalario = 0;
+        double mediaFilhos = 0;
+        double maiorSalario = 0;
+        int cont = 0;
+        int salarioBaixo = 0;
+
+        while (true) {
+            System.out.print("Digite o salário (negativo para encerrar): ");
+            double salario = sc.nextDouble();
+            if (salario < 0) break;
+
+            System.out.print("Digite o número de filhos: ");
+            int filhos = sc.nextInt();
+
+            mediaSalario += salario;
+            mediaFilhos += filhos;
+            cont++;
+
+            if (salario > maiorSalario) maiorSalario = salario;
+            if (salario <= 100) salarioBaixo++;
+        }
+
+        if (cont > 0) {
+            System.out.println("Média de salário: " + (mediaSalario / cont));
+            System.out.println("Média de filhos: " + (mediaFilhos / cont));
+            System.out.println("Maior salário: " + maiorSalario);
+            System.out.println("Percentual com salário até R$100,00: " + ((salarioBaixo * 100.0) / cont) + "%");
+        } else {
+            System.out.println("Nenhum habitante informado.");
+        }
+
+        sc.close();
+    }
+}

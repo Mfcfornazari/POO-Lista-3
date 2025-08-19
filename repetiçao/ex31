@@ -1,0 +1,22 @@
+import java.util.Scanner;
+
+public class Exercicio31 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Digite o número do aluno mais alto: ");
+        int codAlto = sc.nextInt();
+        System.out.print("Digite a altura do aluno (cm): ");
+        int altAlto = sc.nextInt();
+
+        System.out.print("Digite o número do aluno mais baixo: ");
+        int codBaixo = sc.nextInt();
+        System.out.print("Digite a altura do aluno (cm): ");
+        int altBaixo = sc.nextInt();
+
+        System.out.println("Aluno mais alto: Código " + codAlto + " - " + altAlto + " cm");
+        System.out.println("Aluno mais baixo: Código " + codBaixo + " - " + altBaixo + " cm");
+
+        sc.close();
+    }
+}
